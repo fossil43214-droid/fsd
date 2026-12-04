@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSD Lab Manual — Code Snippets</title>
+<meta name="description" content="All 13 Full Stack Development lab experiments with one-click copy.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<style>
+:root {
+  --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e;
+  --accent:#3fb950; --accent2:#58a6ff; --code:#0b0f14;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:16px; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.layout { display:grid; grid-template-columns:300px 1fr; min-height:100vh; }
+aside { position:sticky; top:0; height:100vh; overflow:auto; border-right:1px solid var(--line); background:var(--panel); padding:22px 14px; }
+.brand { padding:0 8px 16px; }
+.brand h1 { font-size:18px; margin:0 0 4px; letter-spacing:-.01em; }
+.brand p { margin:0; color:var(--muted); font-size:13px; }
+.search { width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; margin-bottom:12px; }
+.search:focus { outline:2px solid var(--accent2); outline-offset:-1px; }
+nav a { display:flex; gap:10px; align-items:flex-start; padding:8px; border-radius:8px; color:var(--text); text-decoration:none; font-size:13.5px; }
+nav a:hover, nav a.active { background:#1f2630; }
+nav a.active .n { background:var(--accent); color:#04130a; }
+nav .n { flex:none; width:26px; height:22px; display:grid; place-items:center; border-radius:6px; background:#21262d; color:var(--muted); font-size:12px; font-weight:600; }
+nav a.hide { display:none; }
+main { padding:36px clamp(16px,4vw,56px) 80px; max-width:1040px; width:100%; }
+.hero { margin-bottom:28px; }
+.hero h2 { font-size:28px; margin:0 0 6px; letter-spacing:-.02em; }
+.hero p { color:var(--muted); margin:0; }
+.exp { padding-top:28px; margin-top:28px; border-top:1px solid var(--line); }
+.kicker { font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+.tag { color:var(--accent); }
+.exp h2 { font-size:22px; margin:6px 0 6px; letter-spacing:-.01em; }
+.aim { color:var(--muted); margin:0 0 12px; }
+.steps { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0 0 18px; list-style:none; counter-reset:s; }
+.steps li { counter-increment:s; font-size:12.5px; background:#11161d; border:1px solid var(--line); border-radius:999px; padding:4px 12px 4px 6px; color:#c9d1d9; }
+.steps li::before { content:counter(s); display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:#21262d; margin-right:7px; font-size:11px; color:var(--muted); }
+.block { border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:16px; background:var(--code); }
+.bar { display:flex; align-items:center; gap:12px; padding:8px 8px 8px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+.fname { font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; display:flex; align-items:center; gap:8px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dot { width:9px; height:9px; border-radius:50%; flex:none; background:var(--muted); }
+.dot.html { background:#e34c26; } .dot.jsx { background:#61dafb; } .dot.javascript { background:#f1e05a; }
+.dot.json { background:#8b949e; } .dot.sql { background:#e38c00; } .dot.bash { background:#3fb950; }
+.meta { margin-left:auto; color:var(--muted); font-size:12px; white-space:nowrap; }
+.copy { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#21262d; color:var(--text); padding:6px 12px; border-radius:7px; font:600 12.5px inherit; font-family:inherit; cursor:pointer; transition:background .15s, border-color .15s; }
+.copy:hover { background:#30363d; }
+.copy.done { background:#12361f; border-color:var(--accent); color:#7ee787; }
+pre { margin:0; overflow:auto; max-height:560px; }
+pre code { display:block; background:transparent !important; padding:16px 18px; font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.top { position:fixed; right:20px; bottom:20px; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:18px; cursor:pointer; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; background:#12361f; border:1px solid var(--accent); color:#7ee787; padding:8px 16px; border-radius:8px; font-size:13px; transition:.2s; pointer-events:none; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+@media (max-width:860px) {
+  .layout { grid-template-columns:1fr; }
+  aside { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); }
+  nav { display:flex; overflow-x:auto; gap:4px; }
+  nav a { flex:none; } nav .t { display:none; }
+  .meta { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <h1>FSD Lab Manual</h1>
+      <p>Dept. of IT · Matrusri Engineering College</p>
+    </div>
+    <input class="search" type="search" placeholder="Filter experiments…" aria-label="Filter experiments">
+    <nav><a href="#exp1" data-search="even/odd, fibonacci series &amp; factorial javascript"><span class="n">1</span><span class="t">Even/Odd, Fibonacci Series &amp; Factorial</span></a><a href="#exp2" data-search="array operations using javascript functions javascript"><span class="n">2</span><span class="t">Array Operations using JavaScript Functions</span></a><a href="#exp3" data-search="student grade calculator using javascript javascript"><span class="n">3</span><span class="t">Student Grade Calculator using JavaScript</span></a><a href="#exp4" data-search="student registration form using javascript javascript"><span class="n">4</span><span class="t">Student Registration Form using JavaScript</span></a><a href="#exp5" data-search="hello world &amp; student details using jsx react"><span class="n">5</span><span class="t">Hello World &amp; Student Details using JSX</span></a><a href="#exp6" data-search="basic calculator using react js react"><span class="n">6</span><span class="t">Basic Calculator using React JS</span></a><a href="#exp7" data-search="student information system using react components react"><span class="n">7</span><span class="t">Student Information System using React Components</span></a><a href="#exp8" data-search="online quiz application using react hooks react"><span class="n">8</span><span class="t">Online Quiz Application using React Hooks</span></a><a href="#exp9" data-search="student login system using node.js node.js"><span class="n">9</span><span class="t">Student Login System using Node.js</span></a><a href="#exp10" data-search="college event registration system using express.js express.js"><span class="n">10</span><span class="t">College Event Registration System using Express.js</span></a><a href="#exp11" data-search="student management rest api using express.js express.js"><span class="n">11</span><span class="t">Student Management REST API using Express.js</span></a><a href="#exp12" data-search="connect node.js with mysql database node.js + mysql"><span class="n">12</span><span class="t">Connect Node.js with MySQL Database</span></a><a href="#exp13" data-search="crud operations on student records using node.js &amp; mysql node.js + mysql"><span class="n">13</span><span class="t">CRUD Operations on Student Records using Node.js &amp; MySQL</span></a></nav>
+  </aside>
+  <main>
+    <div class="hero">
+      <h2>Full Stack Development — Lab Programs</h2>
+      <p>13 experiments · JavaScript, React, Node.js, Express &amp; MySQL. Hit <b>Copy</b> on any block.</p>
+    </div>
+    
+    <section id="exp1" class="exp">
+      <header>
+        <div class="kicker">Experiment 1 · <span class="tag">JavaScript</span></div>
+        <h2>Even/Odd, Fibonacci Series &amp; Factorial</h2>
+        <p class="aim">Use conditional and looping statements in JavaScript to solve basic mathematical problems.</p>
+        <ol class="steps"><li>Create a folder named Experiment-1</li><li>Create exp1a.html / exp1b.html</li><li>Paste the code and save</li><li>Open the file in a browser</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot html"></span>exp1a.html</span>
+          <span class="meta">30 lines</span>
+          <button class="copy" aria-label="Copy exp1a.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Even or Odd Checker&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Even or Odd Checker&lt;/h2&gt;
+&lt;label for=&quot;num&quot;&gt;Enter Number:&lt;/label&gt;
+&lt;input type=&quot;number&quot; id=&quot;num&quot;&gt;
+&lt;button onclick=&quot;checkNumber()&quot;&gt;Check&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+function checkNumber() {
+  let number = parseInt(document.getElementById(&quot;num&quot;).value);
+  if (isNaN(number)) {
+    document.getElementById(&quot;result&quot;).innerHTML =
+    &quot;Please enter a valid number.&quot;;
+  }
+  else if (number % 2 === 0) {
+    document.getElementById(&quot;result&quot;).innerHTML =
+    number + &quot; is Even&quot;;
+  }
+  else {
+    document.getElementById(&quot;result&quot;).innerHTML =
+    number + &quot; is Odd&quot;;
+  }
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot html"></span>exp1b.html</span>
+          <span class="meta">42 lines</span>
+          <button class="copy" aria-label="Copy exp1b.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Fibonacci Series and Factorial&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Fibonacci Series and Factorial&lt;/h2&gt;
+&lt;label for=&quot;num&quot;&gt;Enter a Number:&lt;/label&gt;
+&lt;input type=&quot;number&quot; id=&quot;num&quot;&gt;
+&lt;button onclick=&quot;generate()&quot;&gt;Generate&lt;/button&gt;
+&lt;p id=&quot;fibonacci&quot;&gt;&lt;/p&gt;
+&lt;p id=&quot;factorial&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+function generate() {
+  let n = parseInt(document.getElementById(&quot;num&quot;).value);
+  if (isNaN(n) || n &lt; 0) {
+    document.getElementById(&quot;fibonacci&quot;).innerHTML =
+    &quot;Please enter a valid positive number.&quot;;
+    document.getElementById(&quot;factorial&quot;).innerHTML = &quot;&quot;;
+    return;
+  }
+  let a = 0, b = 1;
+  let series = &quot;&quot;;
+  for (let i = 0; i &lt; n; i++) {
+    series += a + &quot; &quot;;
+    let c = a + b;
+    a = b;
+    b = c;
+  }
+  let fact = 1;
+  for (let i = 1; i &lt;= n; i++) {
+    fact *= i;
+  }
+  document.getElementById(&quot;fibonacci&quot;).innerHTML =
+  &quot;Fibonacci Series: &quot; + series;
+  document.getElementById(&quot;factorial&quot;).innerHTML =
+  &quot;Factorial: &quot; + fact;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+    <section id="exp2" class="exp">
+      <header>
+        <div class="kicker">Experiment 2 · <span class="tag">JavaScript</span></div>
+        <h2>Array Operations using JavaScript Functions</h2>
+        <p class="aim">Use functions to perform basic array operations: display, insert, delete and search.</p>
+        <ol class="steps"><li>Create a folder named Experiment-2</li><li>Create exp2.html</li><li>Paste the code and save</li><li>Open the file in a browser</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot html"></span>exp2.html</span>
+          <span class="meta">56 lines</span>
+          <button class="copy" aria-label="Copy exp2.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Array Operations&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Array Operations using JavaScript Functions&lt;/h2&gt;
+&lt;label&gt;Enter Array Elements (comma separated):&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+&lt;input type=&quot;text&quot; id=&quot;arrayInput&quot; size=&quot;40&quot;
+placeholder=&quot;10,20,30,40&quot;&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;button onclick=&quot;displayArray()&quot;&gt;Display&lt;/button&gt;
+&lt;button onclick=&quot;insertElement()&quot;&gt;Insert&lt;/button&gt;
+&lt;button onclick=&quot;deleteElement()&quot;&gt;Delete&lt;/button&gt;
+&lt;button onclick=&quot;searchElement()&quot;&gt;Search&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+function getArray() {
+  return document.getElementById(&quot;arrayInput&quot;).value.split(&quot;,&quot;);
+}
+function displayArray() {
+  let arr = getArray();
+  document.getElementById(&quot;result&quot;).innerHTML =
+  &quot;Array Elements: &quot; + arr.join(&quot;, &quot;);
+}
+function insertElement() {
+  let arr = getArray();
+  let value = prompt(&quot;Enter element to insert:&quot;);
+  arr.push(value);
+  document.getElementById(&quot;arrayInput&quot;).value = arr.join(&quot;,&quot;);
+  document.getElementById(&quot;result&quot;).innerHTML =
+  &quot;After Insertion: &quot; + arr.join(&quot;, &quot;);
+}
+function deleteElement() {
+  let arr = getArray();
+  let value = prompt(&quot;Enter element to delete:&quot;);
+  let index = arr.indexOf(value);
+  if(index != -1)
+    arr.splice(index,1);
+  document.getElementById(&quot;arrayInput&quot;).value = arr.join(&quot;,&quot;);
+  document.getElementById(&quot;result&quot;).innerHTML =
+  &quot;After Deletion: &quot; + arr.join(&quot;, &quot;);
+}
+function searchElement() {
+  let arr = getArray();
+  let value = prompt(&quot;Enter element to search:&quot;);
+  if(arr.indexOf(value) != -1)
+    document.getElementById(&quot;result&quot;).innerHTML =
+    value + &quot; found in the array.&quot;;
+  else
+    document.getElementById(&quot;result&quot;).innerHTML =
+    value + &quot; not found in the array.&quot;;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+    <section id="exp3" class="exp">
+      <header>
+        <div class="kicker">Experiment 3 · <span class="tag">JavaScript</span></div>
+        <h2>Student Grade Calculator using JavaScript</h2>
+        <p class="aim">Calculate the total marks, percentage and grade of a student.</p>
+        <ol class="steps"><li>Create a folder named Experiment-3</li><li>Create exp3.html</li><li>Paste the code and save</li><li>Open the file in a browser</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot html"></span>exp3.html</span>
+          <span class="meta">47 lines</span>
+          <button class="copy" aria-label="Copy exp3.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Student Grade Calculator&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Student Grade Calculator&lt;/h2&gt;
+&lt;label&gt;Student Name:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;name&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Subject 1:&lt;/label&gt;
+&lt;input type=&quot;number&quot; id=&quot;m1&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Subject 2:&lt;/label&gt;
+&lt;input type=&quot;number&quot; id=&quot;m2&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Subject 3:&lt;/label&gt;
+&lt;input type=&quot;number&quot; id=&quot;m3&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;button onclick=&quot;calculateGrade()&quot;&gt;Calculate&lt;/button&gt;
+&lt;h3 id=&quot;result&quot;&gt;&lt;/h3&gt;
+&lt;script&gt;
+function calculateGrade() {
+  let name = document.getElementById(&quot;name&quot;).value;
+  let m1 = Number(document.getElementById(&quot;m1&quot;).value);
+  let m2 = Number(document.getElementById(&quot;m2&quot;).value);
+  let m3 = Number(document.getElementById(&quot;m3&quot;).value);
+  let total = m1 + m2 + m3;
+  let percentage = total / 3;
+  let grade;
+  if (percentage &gt;= 90)
+    grade = &quot;A+&quot;;
+  else if (percentage &gt;= 80)
+    grade = &quot;A&quot;;
+  else if (percentage &gt;= 70)
+    grade = &quot;B&quot;;
+  else if (percentage &gt;= 60)
+    grade = &quot;C&quot;;
+  else if (percentage &gt;= 50)
+    grade = &quot;D&quot;;
+  else
+    grade = &quot;F&quot;;
+  document.getElementById(&quot;result&quot;).innerHTML =
+    &quot;&lt;b&gt;Name:&lt;/b&gt; &quot; + name + &quot;&lt;br&gt;&quot; +
+    &quot;&lt;b&gt;Total Marks:&lt;/b&gt; &quot; + total + &quot;&lt;br&gt;&quot; +
+    &quot;&lt;b&gt;Percentage:&lt;/b&gt; &quot; + percentage.toFixed(2) + &quot;%&lt;br&gt;&quot; +
+    &quot;&lt;b&gt;Grade:&lt;/b&gt; &quot; + grade;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+    <section id="exp4" class="exp">
+      <header>
+        <div class="kicker">Experiment 4 · <span class="tag">JavaScript</span></div>
+        <h2>Student Registration Form using JavaScript</h2>
+        <p class="aim">Design a registration form and validate the user input with JavaScript.</p>
+        <ol class="steps"><li>Create a folder named Experiment-4</li><li>Create exp4.html</li><li>Paste the code and save</li><li>Open the file in a browser</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot html"></span>exp4.html</span>
+          <span class="meta">43 lines</span>
+          <button class="copy" aria-label="Copy exp4.html"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Student Registration Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Student Registration Form&lt;/h2&gt;
+&lt;label&gt;Name:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;name&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Roll Number:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;roll&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Branch:&lt;/label&gt;
+&lt;select id=&quot;branch&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;Select Branch&lt;/option&gt;
+  &lt;option&gt;CSE&lt;/option&gt;
+  &lt;option&gt;IT&lt;/option&gt;
+  &lt;option&gt;ECE&lt;/option&gt;
+  &lt;option&gt;EEE&lt;/option&gt;
+&lt;/select&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Email:&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;email&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;label&gt;Mobile Number:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;mobile&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;button onclick=&quot;registerStudent()&quot;&gt;Register&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+function registerStudent() {
+  let name = document.getElementById(&quot;name&quot;).value;
+  let roll = document.getElementById(&quot;roll&quot;).value;
+  let branch = document.getElementById(&quot;branch&quot;).value;
+  let email = document.getElementById(&quot;email&quot;).value;
+  let mobile = document.getElementById(&quot;mobile&quot;).value;
+  if (name === &quot;&quot; || roll === &quot;&quot; || branch === &quot;&quot; || email === &quot;&quot; || mobile === &quot;&quot;) {
+    document.getElementById(&quot;result&quot;).innerHTML = &quot;Please fill all the fields.&quot;;
+  }
+  else {
+    document.getElementById(&quot;result&quot;).innerHTML = &quot;Student Registration Successful.&quot;;
+  }
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+    <section id="exp5" class="exp">
+      <header>
+        <div class="kicker">Experiment 5 · <span class="tag">React</span></div>
+        <h2>Hello World &amp; Student Details using JSX</h2>
+        <p class="aim">Build basic React applications with JSX to display static content.</p>
+        <ol class="steps"><li>npm create vite@latest exp5a -- --template react</li><li>cd exp5a &amp;&amp; npm install</li><li>Replace src/App.jsx with the code</li><li>npm run dev</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot jsx"></span>App.jsx — (a) Hello World</span>
+          <span class="meta">6 lines</span>
+          <button class="copy" aria-label="Copy App.jsx — (a) Hello World"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">function App() {
+  return (
+    &lt;h1&gt;Hello World!!&lt;/h1&gt;
+  );
+}
+export default App;</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot jsx"></span>App.jsx — (b) Student Details</span>
+          <span class="meta">12 lines</span>
+          <button class="copy" aria-label="Copy App.jsx — (b) Student Details"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">function App() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Student Details&lt;/h2&gt;
+      &lt;p&gt;&lt;b&gt;Name:&lt;/b&gt; Rahul&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Roll Number:&lt;/b&gt; 23A91A0501&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Branch:&lt;/b&gt; CSE&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;College Name:&lt;/b&gt; Matrusri Engineering College&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+export default App;</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot bash"></span>Terminal</span>
+          <span class="meta">4 lines</span>
+          <button class="copy" aria-label="Copy Terminal"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-bash">npm create vite@latest exp5a -- --template react
+cd exp5a
+npm install
+npm run dev</code></pre>
+      </div>
+    </section>
+    <section id="exp6" class="exp">
+      <header>
+        <div class="kicker">Experiment 6 · <span class="tag">React</span></div>
+        <h2>Basic Calculator using React JS</h2>
+        <p class="aim">Perform arithmetic operations with React state and event handling.</p>
+        <ol class="steps"><li>Open the existing React project</li><li>Replace src/App.jsx with the code</li><li>npm run dev</li><li>Verify in the browser</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot jsx"></span>App.jsx</span>
+          <span class="meta">54 lines</span>
+          <button class="copy" aria-label="Copy App.jsx"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">import { useState } from &quot;react&quot;;
+function App() {
+  const [num1, setNum1] = useState(&quot;&quot;);
+  const [num2, setNum2] = useState(&quot;&quot;);
+  const [result, setResult] = useState(&quot;&quot;);
+  const calculate = (operator) =&gt; {
+    let a = Number(num1);
+    let b = Number(num2);
+    switch (operator) {
+      case &quot;+&quot;:
+        setResult(a + b);
+        break;
+      case &quot;-&quot;:
+        setResult(a - b);
+        break;
+      case &quot;*&quot;:
+        setResult(a * b);
+        break;
+      case &quot;/&quot;:
+        if (b === 0)
+          setResult(&quot;Division by zero is not allowed&quot;);
+        else
+          setResult(a / b);
+        break;
+      default:
+        setResult(&quot;&quot;);
+    }
+  };
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Basic Calculator&lt;/h2&gt;
+      &lt;input
+        type=&quot;number&quot;
+        placeholder=&quot;Enter First Number&quot;
+        value={num1}
+        onChange={(e) =&gt; setNum1(e.target.value)}
+      /&gt;
+      &lt;br /&gt;&lt;br /&gt;
+      &lt;input
+        type=&quot;number&quot;
+        placeholder=&quot;Enter Second Number&quot;
+        value={num2}
+        onChange={(e) =&gt; setNum2(e.target.value)}
+      /&gt;
+      &lt;br /&gt;&lt;br /&gt;
+      &lt;button onClick={() =&gt; calculate(&quot;+&quot;)}&gt;Addition&lt;/button&gt;
+      &lt;button onClick={() =&gt; calculate(&quot;-&quot;)}&gt;Subtraction&lt;/button&gt;
+      &lt;button onClick={() =&gt; calculate(&quot;*&quot;)}&gt;Multiplication&lt;/button&gt;
+      &lt;button onClick={() =&gt; calculate(&quot;/&quot;)}&gt;Division&lt;/button&gt;
+      &lt;h3&gt;Result: {result}&lt;/h3&gt;
+    &lt;/div&gt;
+  );
+}
+export default App;</code></pre>
+      </div>
+    </section>
+    <section id="exp7" class="exp">
+      <header>
+        <div class="kicker">Experiment 7 · <span class="tag">React</span></div>
+        <h2>Student Information System using React Components</h2>
+        <p class="aim">Build reusable React components and pass student data through props.</p>
+        <ol class="steps"><li>Open the existing React project</li><li>Create src/Student.jsx</li><li>Replace src/App.jsx</li><li>npm run dev</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot jsx"></span>Student.jsx</span>
+          <span class="meta">11 lines</span>
+          <button class="copy" aria-label="Copy Student.jsx"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">function Student(props) {
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Student Details&lt;/h3&gt;
+      &lt;p&gt;&lt;b&gt;Name:&lt;/b&gt; {props.name}&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Roll Number:&lt;/b&gt; {props.roll}&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Branch:&lt;/b&gt; {props.branch}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+export default Student;</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot jsx"></span>App.jsx</span>
+          <span class="meta">19 lines</span>
+          <button class="copy" aria-label="Copy App.jsx"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">import Student from &quot;./Student&quot;;
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Student Information System&lt;/h2&gt;
+      &lt;Student
+        name=&quot;Rahul&quot;
+        roll=&quot;23A91A0501&quot;
+        branch=&quot;CSE&quot;
+      /&gt;
+      &lt;Student
+        name=&quot;Priya&quot;
+        roll=&quot;23A91A0502&quot;
+        branch=&quot;IT&quot;
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+export default App;</code></pre>
+      </div>
+    </section>
+    <section id="exp8" class="exp">
+      <header>
+        <div class="kicker">Experiment 8 · <span class="tag">React</span></div>
+        <h2>Online Quiz Application using React Hooks</h2>
+        <p class="aim">Manage questions, selections, score and completion with the useState hook.</p>
+        <ol class="steps"><li>Open the existing React project</li><li>Replace src/App.jsx</li><li>npm run dev</li><li>Open the URL and take the quiz</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot jsx"></span>App.jsx</span>
+          <span class="meta">82 lines</span>
+          <button class="copy" aria-label="Copy App.jsx"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">import { useState } from &quot;react&quot;;
+function App() {
+  const questions = [
+    {
+      question: &quot;Which language is used for React development?&quot;,
+      options: [&quot;Java&quot;, &quot;Python&quot;, &quot;JavaScript&quot;, &quot;C++&quot;],
+      answer: &quot;JavaScript&quot;
+    },
+    {
+      question: &quot;Which Hook is used to manage state in React?&quot;,
+      options: [&quot;useEffect&quot;, &quot;useState&quot;, &quot;useRef&quot;, &quot;useMemo&quot;],
+      answer: &quot;useState&quot;
+    },
+    {
+      question: &quot;Which command is used to run a Vite React application?&quot;,
+      options: [
+        &quot;npm start&quot;,
+        &quot;npm run dev&quot;,
+        &quot;node app&quot;,
+        &quot;react start&quot;
+      ],
+      answer: &quot;npm run dev&quot;
+    }
+  ];
+  const [answers, setAnswers] = useState({});
+  const [score, setScore] = useState(null);
+  const handleChange = (questionIndex, option) =&gt; {
+    setAnswers({
+      ...answers,
+      [questionIndex]: option
+    });
+  };
+  const submitQuiz = () =&gt; {
+    let count = 0;
+    questions.forEach((question, index) =&gt; {
+      if (answers[index] === question.answer) {
+        count++;
+      }
+    });
+    setScore(count);
+  };
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Online Quiz Application&lt;/h2&gt;
+      {
+        questions.map((question, index) =&gt; (
+          &lt;div key={index}&gt;
+            &lt;h4&gt;
+              {index + 1}. {question.question}
+            &lt;/h4&gt;
+            {
+              question.options.map((option) =&gt; (
+                &lt;div key={option}&gt;
+                  &lt;input
+                    type=&quot;radio&quot;
+                    name={`question${index}`}
+                    value={option}
+                    onChange={() =&gt;
+                      handleChange(index, option)
+                    }
+                  /&gt;
+                  {option}
+                &lt;/div&gt;
+              ))
+            }
+          &lt;/div&gt;
+        ))
+      }
+      &lt;br /&gt;
+      &lt;button onClick={submitQuiz}&gt;
+        Submit
+      &lt;/button&gt;
+      {
+        score !== null &amp;&amp;
+        &lt;h3&gt;
+          Your Score: {score} / {questions.length}
+        &lt;/h3&gt;
+      }
+    &lt;/div&gt;
+  );
+}
+export default App;</code></pre>
+      </div>
+    </section>
+    <section id="exp9" class="exp">
+      <header>
+        <div class="kicker">Experiment 9 · <span class="tag">Node.js</span></div>
+        <h2>Student Login System using Node.js</h2>
+        <p class="aim">Accept a username and password in the terminal and validate them with Node.js.</p>
+        <ol class="steps"><li>Create folder exp9-student-login</li><li>Create server.js</li><li>node server.js</li><li>Enter username and password</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot javascript"></span>server.js</span>
+          <span class="meta">24 lines</span>
+          <button class="copy" aria-label="Copy server.js"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">const readline = require(&quot;readline&quot;);
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+const studentUsername = &quot;student&quot;;
+const studentPassword = &quot;12345&quot;;
+
+rl.question(&quot;Enter Username: &quot;, (username) =&gt; {
+  rl.question(&quot;Enter Password: &quot;, (password) =&gt; {
+
+    if (username === studentUsername &amp;&amp; password === studentPassword)
+    {
+      console.log(&quot;Login Successful&quot;);
+    }
+    else
+    {
+      console.log(&quot;Invalid Username or Password&quot;);
+    }
+
+    rl.close();
+  });
+});</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot bash"></span>Terminal</span>
+          <span class="meta">1 lines</span>
+          <button class="copy" aria-label="Copy Terminal"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-bash">node server.js</code></pre>
+      </div>
+    </section>
+    <section id="exp10" class="exp">
+      <header>
+        <div class="kicker">Experiment 10 · <span class="tag">Express.js</span></div>
+        <h2>College Event Registration System using Express.js</h2>
+        <p class="aim">Register students for college events and list registrations over HTTP.</p>
+        <ol class="steps"><li>npm init -y &amp;&amp; npm install express</li><li>Create server.js</li><li>node server.js</li><li>Test with Thunder Client / Postman</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot javascript"></span>server.js</span>
+          <span class="meta">26 lines</span>
+          <button class="copy" aria-label="Copy server.js"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">const express = require(&quot;express&quot;);
+const app = express();
+app.use(express.json());
+let registrations = [];
+// Home page
+app.get(&quot;/&quot;, (req, res) =&gt; {
+  res.send(&quot;College Event Registration System&quot;);
+});
+// Register student
+app.post(&quot;/register&quot;, (req, res) =&gt; {
+  const student = {
+    id: registrations.length + 1,
+    name: req.body.name,
+    rollNumber: req.body.rollNumber,
+    event: req.body.event
+  };
+  registrations.push(student);
+  res.send(&quot;Registration Successful&quot;);
+});
+// Display registrations
+app.get(&quot;/registrations&quot;, (req, res) =&gt; {
+  res.json(registrations);
+});
+app.listen(5000, () =&gt; {
+  console.log(&quot;Server running on port 5000&quot;);
+});</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot bash"></span>Terminal</span>
+          <span class="meta">3 lines</span>
+          <button class="copy" aria-label="Copy Terminal"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-bash">npm init -y
+npm install express
+node server.js</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot json"></span>POST http://localhost:5000/register — Body (JSON)</span>
+          <span class="meta">5 lines</span>
+          <button class="copy" aria-label="Copy POST http://localhost:5000/register — Body (JSON)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-json">{
+  &quot;name&quot;: &quot;Rahul&quot;,
+  &quot;rollNumber&quot;: &quot;23A91A0501&quot;,
+  &quot;event&quot;: &quot;Technical Fest&quot;
+}</code></pre>
+      </div>
+    </section>
+    <section id="exp11" class="exp">
+      <header>
+        <div class="kicker">Experiment 11 · <span class="tag">Express.js</span></div>
+        <h2>Student Management REST API using Express.js</h2>
+        <p class="aim">Build a REST API to add and view student records.</p>
+        <ol class="steps"><li>npm install express</li><li>Create server.js</li><li>node server.js</li><li>Test with Thunder Client / Postman</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot javascript"></span>server.js</span>
+          <span class="meta">25 lines</span>
+          <button class="copy" aria-label="Copy server.js"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">const express = require(&quot;express&quot;);
+const app = express();
+app.use(express.json());
+let students = [];
+// Home Page
+app.get(&quot;/&quot;, (req, res) =&gt; {
+  res.send(&quot;Student Management REST API&quot;);
+});
+// Display Students
+app.get(&quot;/students&quot;, (req, res) =&gt; {
+  res.json(students);
+});
+// Add Student
+app.post(&quot;/students&quot;, (req, res) =&gt; {
+  const student = {
+    id: students.length + 1,
+    name: req.body.name,
+    branch: req.body.branch
+  };
+  students.push(student);
+  res.send(&quot;Student Added Successfully&quot;);
+});
+app.listen(5000, () =&gt; {
+  console.log(&quot;Server running on port 5000&quot;);
+});</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot json"></span>POST http://localhost:5000/students — Body (JSON)</span>
+          <span class="meta">4 lines</span>
+          <button class="copy" aria-label="Copy POST http://localhost:5000/students — Body (JSON)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-json">{
+  &quot;name&quot;: &quot;Rahul&quot;,
+  &quot;branch&quot;: &quot;CSE&quot;
+}</code></pre>
+      </div>
+    </section>
+    <section id="exp12" class="exp">
+      <header>
+        <div class="kicker">Experiment 12 · <span class="tag">Node.js + MySQL</span></div>
+        <h2>Connect Node.js with MySQL Database</h2>
+        <p class="aim">Connect a Node.js application to a MySQL database and verify the connection.</p>
+        <ol class="steps"><li>Run the SQL in MySQL Workbench</li><li>npm install express mysql2</li><li>Set your password in server.js</li><li>node server.js → open http://localhost:5000/</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot sql"></span>MySQL Workbench</span>
+          <span class="meta">10 lines</span>
+          <button class="copy" aria-label="Copy MySQL Workbench"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-sql">CREATE DATABASE college_db;
+USE college_db;
+
+CREATE TABLE students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50),
+  branch VARCHAR(30)
+);
+
+SHOW TABLES;</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot javascript"></span>server.js</span>
+          <span class="meta">23 lines</span>
+          <button class="copy" aria-label="Copy server.js"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">const express = require(&quot;express&quot;);
+const mysql = require(&quot;mysql2&quot;);
+const app = express();
+const connection = mysql.createConnection({
+  host: &quot;localhost&quot;,
+  user: &quot;root&quot;,
+  password: &quot;YOUR_PASSWORD&quot;,
+  database: &quot;college_db&quot;
+});
+connection.connect((err) =&gt; {
+  if (err) {
+    console.log(&quot;Database Connection Failed&quot;);
+  }
+  else {
+    console.log(&quot;Connected to MySQL Database&quot;);
+  }
+});
+app.get(&quot;/&quot;, (req, res) =&gt; {
+  res.send(&quot;Node.js Connected to MySQL Database&quot;);
+});
+app.listen(5000, () =&gt; {
+  console.log(&quot;Server running on port 5000&quot;);
+});</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot bash"></span>Terminal</span>
+          <span class="meta">2 lines</span>
+          <button class="copy" aria-label="Copy Terminal"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-bash">npm install express mysql2
+node server.js</code></pre>
+      </div>
+    </section>
+    <section id="exp13" class="exp">
+      <header>
+        <div class="kicker">Experiment 13 · <span class="tag">Node.js + MySQL</span></div>
+        <h2>CRUD Operations on Student Records using Node.js &amp; MySQL</h2>
+        <p class="aim">Create, read, update and delete student records through an Express + MySQL REST API.</p>
+        <ol class="steps"><li>Make sure college_db and students table from Exp 12 exist</li><li>Replace server.js</li><li>node server.js</li><li>Test GET / POST / PUT / DELETE</li></ol>
+      </header>
+      
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot javascript"></span>server.js</span>
+          <span class="meta">68 lines</span>
+          <button class="copy" aria-label="Copy server.js"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-javascript">const express = require(&quot;express&quot;);
+const mysql = require(&quot;mysql2&quot;);
+const app = express();
+app.use(express.json());
+const connection = mysql.createConnection({
+  host: &quot;localhost&quot;,
+  user: &quot;root&quot;,
+  password: &quot;YOUR_PASSWORD&quot;,
+  database: &quot;college_db&quot;
+});
+connection.connect((err) =&gt; {
+  if (err)
+    console.log(&quot;Database Connection Failed&quot;);
+  else
+    console.log(&quot;Connected to MySQL Database&quot;);
+});
+// Display all students
+app.get(&quot;/students&quot;, (req, res) =&gt; {
+  connection.query(
+    &quot;SELECT * FROM students&quot;,
+    (err, result) =&gt; {
+      if (err)
+        res.send(err);
+      else
+        res.json(result);
+    });
+});
+// Add a student
+app.post(&quot;/students&quot;, (req, res) =&gt; {
+  const { name, branch } = req.body;
+  connection.query(
+    &quot;INSERT INTO students(name, branch) VALUES (?, ?)&quot;,
+    [name, branch],
+    (err) =&gt; {
+      if (err)
+        res.send(err);
+      else
+        res.send(&quot;Student Added Successfully&quot;);
+    });
+});
+// Update a student
+app.put(&quot;/students/:id&quot;, (req, res) =&gt; {
+  const { name, branch } = req.body;
+  connection.query(
+    &quot;UPDATE students SET name=?, branch=? WHERE id=?&quot;,
+    [name, branch, req.params.id],
+    (err) =&gt; {
+      if (err)
+        res.send(err);
+      else
+        res.send(&quot;Student Updated Successfully&quot;);
+    });
+});
+// Delete a student
+app.delete(&quot;/students/:id&quot;, (req, res) =&gt; {
+  connection.query(
+    &quot;DELETE FROM students WHERE id=?&quot;,
+    [req.params.id],
+    (err) =&gt; {
+      if (err)
+        res.send(err);
+      else
+        res.send(&quot;Student Deleted Successfully&quot;);
+    });
+});
+app.listen(5000, () =&gt; {
+  console.log(&quot;Server running on port 5000&quot;);
+});</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot json"></span>POST /students — Body (JSON)</span>
+          <span class="meta">4 lines</span>
+          <button class="copy" aria-label="Copy POST /students — Body (JSON)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-json">{
+  &quot;name&quot;: &quot;Rahul&quot;,
+  &quot;branch&quot;: &quot;CSE&quot;
+}</code></pre>
+      </div>
+      <div class="block">
+        <div class="bar">
+          <span class="fname"><span class="dot json"></span>PUT /students/1 — Body (JSON)</span>
+          <span class="meta">4 lines</span>
+          <button class="copy" aria-label="Copy PUT /students/1 — Body (JSON)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code class="language-json">{
+  &quot;name&quot;: &quot;Rahul Sharma&quot;,
+  &quot;branch&quot;: &quot;AIML&quot;
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</div>
+<button class="top" aria-label="Back to top" onclick="scrollTo({top:0})">↑</button>
+<div class="toast" role="status">Copied to clipboard</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+try { hljs.highlightAll(); } catch (e) {}
+const toast = document.querySelector('.toast');
+let tt;
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((ok, fail) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+    ta.remove();
+  });
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy'); if (!btn) return;
+  const code = btn.closest('.block').querySelector('code').textContent;
+  copyText(code).then(() => {
+    const label = btn.querySelector('span');
+    btn.classList.add('done'); label.textContent = 'Copied!';
+    toast.classList.add('show'); clearTimeout(tt);
+    tt = setTimeout(() => toast.classList.remove('show'), 1400);
+    setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Copy'; }, 1600);
+  });
+});
+document.querySelector('.search').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('nav a').forEach(a => {
+    const show = !q || a.dataset.search.includes(q) || a.querySelector('.n').textContent === q;
+    a.classList.toggle('hide', !show);
+    document.querySelector(a.getAttribute('href')).style.display = show ? '' : 'none';
+  });
+});
+const links = [...document.querySelectorAll('nav a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('.exp').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
